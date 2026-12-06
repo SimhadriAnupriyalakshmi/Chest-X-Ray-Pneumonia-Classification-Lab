@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Analytics | Chest X-Ray Lab</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">✚</div>
+            <div>
+                <h2>MedAI Lab</h2>
+                <span>Deep Learning Workspace</span>
+            </div>
+        </div>
+
+        <div class="menu-label">WORKSPACE</div>
+        <nav class="navigation">
+            <a href="/" class="nav-link"><span>⌂</span> Dashboard</a>
+            <a href="/perceptron" class="nav-link"><span>◈</span> Perceptron</a>
+            <a href="/mlp" class="nav-link"><span>▦</span> MLP</a>
+            <a href="/cnn" class="nav-link"><span>▧</span> CNN Models</a>
+            <a href="/analytics" class="nav-link active"><span>▤</span> Analytics</a>
+            <a href="/prediction" class="nav-link"><span>⌕</span> Prediction</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">Workspace / Analytics</div>
+                <h1>Model Analytics</h1>
+                <p class="welcome-text">Review the performance of your trained ResNet model.</p>
+            </div>
+            <span class="top-tag">MODEL EVALUATION</span>
+        </header>
+
+        <section class="section-heading">
+            <div>
+                <h2>ResNet Performance</h2>
+                <p>Existing experiment results</p>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-top"><span>Training Accuracy</span></div>
+                <h3>92.74%</h3>
+                <p>Training dataset</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-top"><span>Validation Accuracy</span></div>
+                <h3>95.40%</h3>
+                <p>Validation dataset</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-top"><span>Test Accuracy</span></div>
+                <h3>76.60%</h3>
+                <p>Held-out test dataset</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-top"><span>Test Images</span></div>
+                <h3>624</h3>
+                <p>Evaluated images</p>
+            </div>
+        </section>
+
+        <section class="panel performance-panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Accuracy Comparison</h2>
+                    <p>Training, validation and testing results</p>
+                </div>
+            </div>
+
+            <div class="performance-grid">
+                <div class="performance-item">
+                    <span>Training Accuracy</span>
+                    <strong>92.74%</strong>
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width:92.74%"></div>
+                    </div>
+                </div>
+                <div class="performance-item">
+                    <span>Validation Accuracy</span>
+                    <strong>95.40%</strong>
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width:95.4%"></div>
+                    </div>
+                </div>
+                <div class="performance-item">
+                    <span>Test Accuracy</span>
+                    <strong>76.60%</strong>
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width:76.6%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel performance-panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Classification Report</h2>
+                    <p>Existing ResNet test-set metrics</p>
+                </div>
+            </div>
+
+            <div style="overflow-x:auto;">
+                <table style="width:100%;border-collapse:collapse;text-align:left;font-size:12px;">
+                    <thead>
+                    <tr style="background:#f3f7fc;">
+                        <th style="padding:13px;">Class</th>
+                        <th style="padding:13px;">Precision</th>
+                        <th style="padding:13px;">Recall</th>
+                        <th style="padding:13px;">F1-score</th>
+                        <th style="padding:13px;">Support</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td style="padding:13px;border-bottom:1px solid #edf0f5;">NORMAL</td>
+                        <td style="padding:13px;border-bottom:1px solid #edf0f5;">0.91</td>
+                        <td style="padding:13px;border-bottom:1px solid #edf0f5;">0.42</td>
+                        <td style="padding:13px;border-bottom:1px solid #edf0f5;">0.57</td>
+                        <td style="padding:13px;border-bottom:1px solid #edf0f5;">234</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:13px;border-bottom:1px solid #edf0f5;">PNEUMONIA</td>
+                        <td style="padding:13px;border-bottom:1px solid #edf0f5;">0.74</td>
+                        <td style="padding:13px;border-bottom:1px solid #edf0f5;">0.97</td>
+                        <td style="padding:13px;border-bottom:1px solid #edf0f5;">0.84</td>
+                        <td style="padding:13px;border-bottom:1px solid #edf0f5;">390</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel performance-panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Confusion Matrix</h2>
+                    <p>Actual versus predicted test labels</p>
+                </div>
+            </div>
+
+            <div style="max-width:430px;margin:auto;">
+                <table style="width:100%;border-collapse:collapse;text-align:center;">
+                    <tr>
+                        <th></th>
+                        <th style="padding:12px;font-size:12px;">Predicted NORMAL</th>
+                        <th style="padding:12px;font-size:12px;">Predicted PNEUMONIA</th>
+                    </tr>
+                    <tr>
+                        <th style="padding:12px;font-size:12px;">Actual NORMAL</th>
+                        <td style="padding:20px;background:#e7f6ed;color:#18834f;font-weight:bold;">98</td>
+                        <td style="padding:20px;background:#fff0e9;color:#c65a39;font-weight:bold;">136</td>
+                    </tr>
+                    <tr>
+                        <th style="padding:12px;font-size:12px;">Actual PNEUMONIA</th>
+                        <td style="padding:20px;background:#fff0e9;color:#c65a39;font-weight:bold;">10</td>
+                        <td style="padding:20px;background:#e7f6ed;color:#18834f;font-weight:bold;">380</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <span>Chest X-Ray Classification Lab</span>
+            <span>Model Analytics</span>
+        </footer>
+    </main>
+</div>
+</body>
+</html>

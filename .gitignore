@@ -1,0 +1,41 @@
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# PyCharm settings
+.idea/
+
+# Dataset - do not upload images to GitHub
+dataset/
+
+# Uploaded images
+static/uploads/
+
+# Model checkpoints and generated weights
+*.pth
+*.pt
+*.h5
+*.keras
+
+# Training logs
+*.log
+runs/
+logs/
+
+# Temporary files
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# Project inspection files
+project_structure.txt
+project_folders.txt
+project_files.txt

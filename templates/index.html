@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chest X-Ray Classification Lab</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">✚</div>
+            <div>
+                <h2>MedAI Lab</h2>
+                <span>Deep Learning Workspace</span>
+            </div>
+        </div>
+
+        <div class="menu-label">WORKSPACE</div>
+        <nav class="navigation">
+            <a href="/" class="nav-link active">
+                <span>⌂</span> Dashboard
+            </a>
+            <a href="/perceptron" class="nav-link">
+                <span>◈</span> Perceptron
+            </a>
+            <a href="/mlp" class="nav-link">
+                <span>▦</span> MLP
+            </a>
+            <a href="/cnn" class="nav-link">
+                <span>▧</span> CNN Models
+            </a>
+        </nav>
+
+        <div class="menu-label">PROJECT</div>
+        <div class="sidebar-project">
+            <div class="project-dot"></div>
+            <div>
+                <strong>Chest X-Ray</strong>
+                <span>Pneumonia Classification</span>
+            </div>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="status-indicator"></div>
+            <div>
+                <strong>Workspace Ready</strong>
+                <span>Local development</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">Workspace / Dashboard</div>
+                <h1>Dashboard</h1>
+                <p class="welcome-text">Welcome to your Chest X-Ray Deep Learning Lab.</p>
+            </div>
+            <div class="topbar-right">
+                <span class="top-tag">PYTORCH PROJECT</span>
+                <div class="profile-icon">AI</div>
+            </div>
+        </header>
+
+        <section class="hero-card">
+            <div class="hero-content">
+                <span class="hero-label">DEEP LEARNING PROJECT</span>
+                <h2>Chest X-Ray Pneumonia<br>Classification Lab</h2>
+                <p>
+                    An interactive deep learning workspace to explore neural networks,
+                    train image classification models, and study chest X-ray images.
+                </p>
+                <a href="/cnn" class="primary-button">Explore CNN Models <span>→</span></a>
+            </div>
+            <div class="hero-visual">
+                <div class="scan-circle">
+                    <div class="scan-cross">✚</div>
+                    <div class="scan-text">X-RAY<br>AI LAB</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-heading">
+            <div>
+                <h2>Project Overview</h2>
+                <p>Your project at a glance</p>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Dataset Images</span>
+                    <div class="stat-icon blue">▧</div>
+                </div>
+                <h3>5,856</h3>
+                <p>Total chest X-ray images</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Image Classes</span>
+                    <div class="stat-icon purple">◉</div>
+                </div>
+                <h3>02</h3>
+                <p>Normal and Pneumonia</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Model Architectures</span>
+                    <div class="stat-icon green">⌘</div>
+                </div>
+                <h3>05</h3>
+                <p>Existing CNN architectures</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Test Accuracy</span>
+                    <div class="stat-icon orange">◎</div>
+                </div>
+                <h3>76.60%</h3>
+                <p>Current ResNet test result</p>
+            </div>
+        </section>
+
+        <section class="content-grid">
+
+            <div class="panel models-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Learning Workspace</h2>
+                        <p>Explore your deep learning experiments</p>
+                    </div>
+                    <span class="small-label">MODULES</span>
+                </div>
+
+                <div class="module-list">
+                    <a href="/perceptron" class="module-card">
+                        <div class="module-icon blue">◈</div>
+                        <div class="module-info">
+                            <h3>Perceptron</h3>
+                            <p>Understand AND and OR logic gates</p>
+                        </div>
+                        <span class="module-arrow">→</span>
+                    </a>
+
+                    <a href="/mlp" class="module-card">
+                        <div class="module-icon purple">▦</div>
+                        <div class="module-info">
+                            <h3>Multilayer Perceptron</h3>
+                            <p>Explore the XOR classification problem</p>
+                        </div>
+                        <span class="module-arrow">→</span>
+                    </a>
+
+                    <a href="/cnn" class="module-card">
+                        <div class="module-icon green">▧</div>
+                        <div class="module-info">
+                            <h3>CNN Models</h3>
+                            <p>Explore image classification architectures</p>
+                        </div>
+                        <span class="module-arrow">→</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="panel dataset-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Dataset Classes</h2>
+                        <p>Chest X-ray categories</p>
+                    </div>
+                </div>
+
+                <div class="class-item">
+                    <div class="class-symbol normal-symbol">N</div>
+                    <div class="class-details">
+                        <strong>NORMAL</strong>
+                        <span>Healthy chest X-ray category</span>
+                    </div>
+                </div>
+
+                <div class="class-item">
+                    <div class="class-symbol pneumonia-symbol">P</div>
+                    <div class="class-details">
+                        <strong>PNEUMONIA</strong>
+                        <span>Pneumonia chest X-ray category</span>
+                    </div>
+                </div>
+
+                <div class="dataset-note">
+                    <strong>Dataset information</strong>
+                    <p>Images are organized into training, testing and validation folders.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="panel performance-panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Current Model Performance</h2>
+                    <p>Existing ResNet experiment results</p>
+                </div>
+                <span class="result-tag">TEST RESULTS</span>
+            </div>
+
+            <div class="performance-grid">
+                <div class="performance-item">
+                    <span>Training Accuracy</span>
+                    <strong>92.74%</strong>
+                    <div class="progress-track"><div class="progress-fill" style="width:92.74%"></div></div>
+                </div>
+                <div class="performance-item">
+                    <span>Validation Accuracy</span>
+                    <strong>95.40%</strong>
+                    <div class="progress-track"><div class="progress-fill" style="width:95.4%"></div></div>
+                </div>
+                <div class="performance-item">
+                    <span>Test Accuracy</span>
+                    <strong>76.60%</strong>
+                    <div class="progress-track"><div class="progress-fill" style="width:76.6%"></div></div>
+                </div>
+            </div>
+
+            <p class="performance-note">
+                These are results from your existing ResNet experiment. Further model
+                evaluation and improvement will be added to the analytics section.
+            </p>
+        </section>
+
+        <footer class="footer">
+            <span>Chest X-Ray Classification Lab</span>
+            <span>Built with Flask · PyTorch · Python</span>
+        </footer>
+
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perceptron | Deep Learning Lab</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="header">
+    <div class="container nav-container">
+        <h2>Deep Learning Lab</h2>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/perceptron">Perceptron</a>
+            <a href="/mlp">MLP</a>
+            <a href="/cnn">CNN</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <section class="page-heading">
+        <p class="eyebrow">EXPERIMENT 01</p>
+        <h1>Single-Layer Perceptron</h1>
+        <p>Explore how a perceptron represents AND and OR logic gates.</p>
+    </section>
+
+    <section class="content-panel">
+        <h2>Interactive Logic Gate</h2>
+
+        <form method="POST" action="{{ url_for('perceptron') }}" class="experiment-form">
+            <label for="gate">Select Logic Gate</label>
+            <select name="gate" id="gate">
+                <option value="AND" {% if gate == 'AND' %}selected{% endif %}>AND Gate</option>
+                <option value="OR" {% if gate == 'OR' %}selected{% endif %}>OR Gate</option>
+            </select>
+
+            <label for="a">Input A</label>
+            <select name="a" id="a">
+                <option value="0" {% if a == 0 %}selected{% endif %}>0</option>
+                <option value="1" {% if a == 1 %}selected{% endif %}>1</option>
+            </select>
+
+            <label for="b">Input B</label>
+            <select name="b" id="b">
+                <option value="0" {% if b == 0 %}selected{% endif %}>0</option>
+                <option value="1" {% if b == 1 %}selected{% endif %}>1</option>
+            </select>
+
+            <button type="submit">Predict Output</button>
+        </form>
+
+        {% if result is not none %}
+        <div class="result-panel">
+            <h3>Prediction Result</h3>
+            <p>Gate: <strong>{{ gate }}</strong></p>
+            <p>Input A: {{ a }} | Input B: {{ b }}</p>
+            <p class="result-value">Output: {{ result }}</p>
+        </div>
+        {% endif %}
+    </section>
+
+    <section class="content-panel">
+        <h2>AND Gate Truth Table</h2>
+        <table>
+            <tr><th>Input A</th><th>Input B</th><th>Output</th></tr>
+            <tr><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td>0</td><td>1</td><td>0</td></tr>
+            <tr><td>1</td><td>0</td><td>0</td></tr>
+            <tr><td>1</td><td>1</td><td>1</td></tr>
+        </table>
+
+        <h2>OR Gate Truth Table</h2>
+        <table>
+            <tr><th>Input A</th><th>Input B</th><th>Output</th></tr>
+            <tr><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td>0</td><td>1</td><td>1</td></tr>
+            <tr><td>1</td><td>0</td><td>1</td></tr>
+            <tr><td>1</td><td>1</td><td>1</td></tr>
+        </table>
+    </section>
+
+    <a class="back-link" href="/">← Back to Home</a>
+</main>
+
+<footer class="footer">
+    <p>Deep Learning Lab | Educational Project</p>
+</footer>
+
+</body>
+</html>

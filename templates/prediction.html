@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Prediction | Chest X-Ray Lab</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">✚</div>
+            <div>
+                <h2>MedAI Lab</h2>
+                <span>Deep Learning Workspace</span>
+            </div>
+        </div>
+
+        <div class="menu-label">WORKSPACE</div>
+        <nav class="navigation">
+            <a href="/" class="nav-link"><span>⌂</span> Dashboard</a>
+            <a href="/perceptron" class="nav-link"><span>◈</span> Perceptron</a>
+            <a href="/mlp" class="nav-link"><span>▦</span> MLP</a>
+            <a href="/cnn" class="nav-link"><span>▧</span> CNN Models</a>
+            <a href="/analytics" class="nav-link"><span>▤</span> Analytics</a>
+            <a href="/prediction" class="nav-link active"><span>⌕</span> Prediction</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">Workspace / Prediction</div>
+                <h1>AI Image Prediction</h1>
+                <p class="welcome-text">Upload a chest X-ray image for model classification.</p>
+            </div>
+            <span class="top-tag">IMAGE CLASSIFICATION</span>
+        </header>
+
+        <section class="panel" style="max-width:800px;">
+            <div class="panel-heading">
+                <div>
+                    <h2>Try a Chest X-Ray Image</h2>
+                    <p>Select an image from your computer</p>
+                </div>
+            </div>
+
+            <form action="#" method="POST" enctype="multipart/form-data">
+                <label for="image"
+                       style="display:block;padding:45px 20px;text-align:center;border:2px dashed #cbd9e9;border-radius:12px;background:#f8fbff;cursor:pointer;">
+                    <div style="font-size:35px;color:#2878d2;">↑</div>
+                    <h3 style="font-size:14px;margin:12px 0;">Choose a chest X-ray image</h3>
+                    <p style="font-size:11px;color:#8a96a9;">Select a JPG, JPEG or PNG file</p>
+                    <input type="file" id="image" name="image"
+                           accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                           required style="margin-top:18px;">
+                </label>
+
+                <p id="file-name" style="font-size:12px;color:#2878d2;margin-top:12px;"></p>
+
+                <button type="button" disabled
+                        style="margin-top:18px;padding:12px 20px;border:0;border-radius:8px;background:#a9bfd8;color:white;font-weight:bold;">
+                    Prediction will be enabled after model integration
+                </button>
+            </form>
+        </section>
+
+        <section class="content-grid">
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Prediction Result</h2>
+                        <p>Model output will appear here</p>
+                    </div>
+                </div>
+                <div style="padding:25px;text-align:center;background:#f6f9fd;border-radius:10px;">
+                    <div style="font-size:30px;color:#2878d2;">◎</div>
+                    <h3 style="font-size:16px;margin:12px 0;">Awaiting Image</h3>
+                    <p style="font-size:11px;color:#8a96a9;">
+                        Upload and classify an image after connecting the trained model.
+                    </p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Class Confidence</h2>
+                        <p>Prediction probabilities</p>
+                    </div>
+                </div>
+                <p style="font-size:12px;margin:18px 0;color:#718096;">NORMAL</p>
+                <div class="progress-track"><div class="progress-fill" style="width:0%"></div></div>
+                <p style="font-size:12px;margin:22px 0 18px;color:#718096;">PNEUMONIA</p>
+                <div class="progress-track"><div class="progress-fill" style="width:0%"></div></div>
+                <p style="font-size:10px;color:#929daf;margin-top:20px;">
+                    Confidence scores will be calculated by the trained model.
+                </p>
+            </div>
+        </section>
+
+        <div class="dataset-note" style="margin-top:20px;">
+            <strong>Educational use only</strong>
+            <p>
+                This project is for deep learning education and experimentation.
+                Its predictions are not a medical diagnosis or a substitute for
+                evaluation by a qualified healthcare professional.
+            </p>
+        </div>
+
+        <footer class="footer">
+            <span>Chest X-Ray Classification Lab</span>
+            <span>AI Image Prediction</span>
+        </footer>
+    </main>
+</div>
+
+<script>
+    const imageInput = document.getElementById("image");
+    const fileName = document.getElementById("file-name");
+
+    imageInput.addEventListener("change", function () {
+        if (this.files.length > 0) {
+            fileName.textContent = "Selected file: " + this.files[0].name;
+        } else {
+            fileName.textContent = "";
+        }
+    });
+</script>
+</body>
+</html>
